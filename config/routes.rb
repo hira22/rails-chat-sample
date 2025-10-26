@@ -1,7 +1,13 @@
 Rails.application.routes.draw do
   root "rooms#index"
 
-  resources :rooms, only: [ :index, :show, :create ]
+  resources :rooms, only: [ :index, :create ] do
+    member do
+      post :select
+    end
+  end
+
+  get "room", to: "rooms#show", as: :room
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
