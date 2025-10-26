@@ -1,0 +1,36 @@
+<div class="container">
+  <h1>チャットルーム一覧</h1>
+
+  <div class="room-list">
+    <% if @rooms.any? %>
+      <% @rooms.each do |room| %>
+        <div class="room-item">
+          <%= link_to room.name, room_path(room), class: "room-link" %>
+          <span class="message-count"><%= room.messages.count %>件</span>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="empty-message">まだルームがありません。新しいルームを作成してください。</p>
+    <% end %>
+  </div>
+
+  <div class="new-room-form">
+    <h2>新しいルームを作成</h2>
+    <%= form_with model: @room, url: rooms_path do |f| %>
+      <% if @room.errors.any? %>
+        <div class="error-messages">
+          <% @room.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= f.label :name, "ルーム名" %>
+        <%= f.text_field :name, class: "form-control", placeholder: "例: 雑談部屋" %>
+      </div>
+
+      <%= f.submit "作成", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="chat-container" data-controller="chat" data-room-id="<%= @room.id %>">
+  <div class="chat-header">
+    <h1><%= @room.name %></h1>
+    <%= link_to "← ルーム一覧に戻る", rooms_path, class: "back-link" %>
+  </div>
+
+  <div class="messages-container" data-chat-target="messages">
+    <div id="messages">
+      <%= turbo_stream_from "room_#{@room.id}_messages" %>
+      <%= render @messages %>
+    </div>
+  </div>
+
+  <div id="typing-indicator" style="display: none;"></div>
+
+  <div class="message-form">
+    <%= form_with url: "#", data: { action: "submit->chat#submit" } do |f| %>
+      <div class="form-row">
+        <%= f.text_field :username,
+                        placeholder: "名前",
+                        class: "username-input",
+                        data: { chat_target: "username" },
+                        autocomplete: "off" %>
+
+        <%= f.text_field :body,
+                        placeholder: "メッセージを入力...",
+                        class: "message-input",
+                        data: {
+                          chat_target: "input",
+                          action: "input->chat#typing"
+                        },
+                        autocomplete: "off" %>
+
+        <%= f.submit "送信", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

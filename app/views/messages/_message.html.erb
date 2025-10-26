@@ -1,0 +1,9 @@
+<div class="message" id="<%= dom_id(message) %>">
+  <div class="message-header">
+    <strong class="username"><%= message.username %></strong>
+    <span class="timestamp"><%= message.created_at.strftime("%H:%M:%S") %></span>
+  </div>
+  <div class="message-body">
+    <%= message.body %>
+  </div>
+</div>
