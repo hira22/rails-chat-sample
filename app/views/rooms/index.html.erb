@@ -5,7 +5,7 @@
     <% if @rooms.any? %>
       <% @rooms.each do |room| %>
         <div class="room-item">
-          <%= link_to room.name, room_path(room), class: "room-link" %>
+          <%= link_to room.name, select_room_path(room), data: { turbo_method: :post }, class: "room-link" %>
           <span class="message-count"><%= room.messages.count %>件</span>
         </div>
       <% end %>
